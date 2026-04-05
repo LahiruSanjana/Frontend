@@ -3,6 +3,7 @@ import Spinner from '../../components/Spinner';
 import { useGetProgressQuery } from '../../services/progressApi';
 import toast from 'react-hot-toast';
 import { FileText, BookOpen, BrainCircuit, Trophy, Star, CheckCircle2 } from 'lucide-react';
+import { Button } from '../../components/ui/button';
 
 const DashboardPage = () => {
   const { data: progressData, isLoading, isError } = useGetProgressQuery();
@@ -150,10 +151,17 @@ const DashboardPage = () => {
           ) : (
             <ul className="space-y-3">
               {recentDocuments.map((doc) => (
-                <li key={doc._id} className="rounded-lg border border-slate-200 px-3 py-2">
-                  <p className="font-medium text-slate-800">{doc.title || 'Untitled document'}</p>
-                  <p className="text-xs text-slate-500">{formatDate(doc.createdAt)}</p>
-                </li>
+                <div className=''>
+                  <li key={doc._id} className="flex items-center justify-between rounded-lg border border-slate-200 px-3 py-2">
+                    <div className='flex flex-col'>
+                      <p className="font-medium text-slate-800">{doc.title || 'Untitled document'}</p>
+                      <p className="text-xs text-slate-500">{formatDate(doc.createdAt)}</p>
+                    </div>
+                    <Button variant="outline" className="mt-2 bg-green-600 hover:bg-green-700 text-white">
+                      View Details
+                    </Button>
+                  </li>
+                </div>
               ))}
             </ul>
           )}
@@ -166,14 +174,21 @@ const DashboardPage = () => {
           ) : (
             <ul className="space-y-3">
               {recentQuizzes.map((quiz) => (
-                <li key={quiz._id} className="rounded-lg border border-slate-200 px-3 py-2">
-                  <p className="font-medium text-slate-800">
-                    {quiz.documentId?.title || 'Quiz'}
-                  </p>
-                  <p className="text-xs text-slate-500">
-                    Score: {Math.round(Number(quiz.score || 0))}% • {formatDate(quiz.completedAt)}
-                  </p>
-                </li>
+                <div className=''>
+                  <li key={quiz._id} className="flex items-center justify-between rounded-lg border border-slate-200 px-3 py-2">
+                    <div className='flex flex-col'>
+                      <p className="font-medium text-slate-800">
+                        {quiz.documentId?.title || 'Quiz'}
+                      </p>
+                      <p className="text-xs text-slate-500">
+                        Score: {Math.round(Number(quiz.score || 0))}% • {formatDate(quiz.completedAt)}
+                      </p>
+                    </div>
+                    <Button variant="outline" className="mt-2 bg-green-600 hover:bg-green-700 text-white">
+                      View Details
+                    </Button>
+                  </li>
+                </div>
               ))}
             </ul>
           )}
